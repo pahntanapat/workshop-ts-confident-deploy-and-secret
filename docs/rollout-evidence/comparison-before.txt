@@ -1,0 +1,212 @@
+Scratch paths redacted; no environment values included.
+Base commit: 7d270d2b599888b61e7b37efd07512bc7849e5dd
+Base tree: f6d843ac56831e4b3d6f08b7b7ae74dfb43e021c
+Command (isolated directory): node --test --test-reporter=tap check-pr-evidence.test.mjs
+Original baseline tests: exit 0
+TAP version 13
+# Subtest: extracts a labeled field and HTTPS link from a PR body
+ok 1 - extracts a labeled field and HTTPS link from a PR body
+  ---
+  duration_ms: 1.0231
+  type: 'test'
+  ...
+# Subtest: accepts line permalinks pinned to the current repository and PR head
+ok 2 - accepts line permalinks pinned to the current repository and PR head
+  ---
+  duration_ms: 0.9075
+  type: 'test'
+  ...
+# Subtest: rejects branch links and stale commit permalinks
+ok 3 - rejects branch links and stale commit permalinks
+  ---
+  duration_ms: 0.2947
+  type: 'test'
+  ...
+# Subtest: detects frontend files and frontend source directories
+ok 4 - detects frontend files and frontend source directories
+  ---
+  duration_ms: 0.3924
+  type: 'test'
+  ...
+# Subtest: accepts common hosted recordings for frontend test evidence
+ok 5 - accepts common hosted recordings for frontend test evidence
+  ---
+  duration_ms: 1.4737
+  type: 'test'
+  ...
+# Subtest: requires a changed feature map and a video for frontend changes
+ok 6 - requires a changed feature map and a video for frontend changes
+  ---
+  duration_ms: 0.3756
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 125.1193
+
+New tests against base validator: exit 1
+TAP version 13
+# Subtest: extracts a labeled field and HTTPS link from a PR body
+ok 1 - extracts a labeled field and HTTPS link from a PR body
+  ---
+  duration_ms: 1.0286
+  type: 'test'
+  ...
+# Subtest: accepts line permalinks pinned to the current repository and PR head
+ok 2 - accepts line permalinks pinned to the current repository and PR head
+  ---
+  duration_ms: 1.0848
+  type: 'test'
+  ...
+# Subtest: rejects branch links and stale commit permalinks
+ok 3 - rejects branch links and stale commit permalinks
+  ---
+  duration_ms: 0.3933
+  type: 'test'
+  ...
+# Subtest: detects frontend files and frontend source directories
+ok 4 - detects frontend files and frontend source directories
+  ---
+  duration_ms: 0.3566
+  type: 'test'
+  ...
+# Subtest: accepts common hosted recordings for frontend test evidence
+ok 5 - accepts common hosted recordings for frontend test evidence
+  ---
+  duration_ms: 0.9109
+  type: 'test'
+  ...
+# Subtest: requires a comparison table in the named section
+not ok 6 - requires a comparison table in the named section
+  ---
+  duration_ms: 0.9905
+  type: 'test'
+  location: '<scratch-redacted>\\check-pr-evidence.test.mjs:89:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    - Frontend test video: https://www.loom.com/share/example
+    - Test output / evidence: https://example.com/output
+    - Test script permalink: https://github.com/Sati-Co-Ltd/example/blob/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/src/example.test.mjs#L1
+    - Implementation code permalink: https://github.com/Sati-Co-Ltd/example/blob/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/src/example.mjs#L1
+    - Feature map permalink: https://github.com/Sati-Co-Ltd/example/blob/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/docs/feature-map.md#L1
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 0
+  operator: 'notStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (<scratch-redacted>/check-pr-evidence.test.mjs:97:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1081:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:763:18)
+    Test.postRun (node:internal/test_runner/test:1210:19)
+    Test.run (node:internal/test_runner/test:1138:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:763:7)
+  ...
+# Subtest: rejects empty rows, placeholders, and commented-out comparisons
+not ok 7 - rejects empty rows, placeholders, and commented-out comparisons
+  ---
+  duration_ms: 0.3976
+  type: 'test'
+  location: '<scratch-redacted>\\check-pr-evidence.test.mjs:101:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    - Frontend test video: https://www.loom.com/share/example
+    - Test output / evidence: https://example.com/output
+    - Test script permalink: https://github.com/Sati-Co-Ltd/example/blob/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/src/example.test.mjs#L1
+    - Implementation code permalink: https://github.com/Sati-Co-Ltd/example/blob/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/src/example.mjs#L1
+    - Feature map permalink: https://github.com/Sati-Co-Ltd/example/blob/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/docs/feature-map.md#L1
+    ## Requirement and before/after comparison
+    | Requirement / feature | Before coding + test result | After coding + test result |
+    | --- | --- | --- |
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 0
+  operator: 'notStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (<scratch-redacted>/check-pr-evidence.test.mjs:111:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1081:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:763:18)
+    Test.postRun (node:internal/test_runner/test:1210:19)
+    Test.run (node:internal/test_runner/test:1138:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:763:7)
+  ...
+# Subtest: accepts PASS and FAIL results, including a failing baseline
+ok 8 - accepts PASS and FAIL results, including a failing baseline
+  ---
+  duration_ms: 0.2804
+  type: 'test'
+  ...
+# Subtest: accepts N/A only with a substantive reason
+not ok 9 - accepts N/A only with a substantive reason
+  ---
+  duration_ms: 0.453
+  type: 'test'
+  location: '<scratch-redacted>\\check-pr-evidence.test.mjs:124:1'
+  failureType: 'testCodeFailure'
+  error: '| Login | N/A: | PASS: Login succeeds https://example.com/after |'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 0
+  operator: 'notStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (<scratch-redacted>/check-pr-evidence.test.mjs:134:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1081:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:763:18)
+    Test.postRun (node:internal/test_runner/test:1210:19)
+    Test.run (node:internal/test_runner/test:1138:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:763:7)
+  ...
+# Subtest: requires descriptions and HTTPS evidence for each PASS or FAIL result
+not ok 10 - requires descriptions and HTTPS evidence for each PASS or FAIL result
+  ---
+  duration_ms: 0.3355
+  type: 'test'
+  location: '<scratch-redacted>\\check-pr-evidence.test.mjs:138:1'
+  failureType: 'testCodeFailure'
+  error: '| Login | FAIL: Login fails | PASS: Login succeeds https://example.com/after |'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 0
+  operator: 'notStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (<scratch-redacted>/check-pr-evidence.test.mjs:148:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1081:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:763:18)
+    Test.postRun (node:internal/test_runner/test:1210:19)
+    Test.run (node:internal/test_runner/test:1138:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:763:7)
+  ...
+# Subtest: accepts escaped pipes in comparison cells
+ok 11 - accepts escaped pipes in comparison cells
+  ---
+  duration_ms: 0.3688
+  type: 'test'
+  ...
+# Subtest: requires a changed feature map and a video for frontend changes
+ok 12 - requires a changed feature map and a video for frontend changes
+  ---
+  duration_ms: 0.43
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 8
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 111.9099

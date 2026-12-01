@@ -9,3 +9,11 @@
 ## Feature map
 
 - [ ] Updated `docs/feature-map.md` for the behaviors changed by this PR.
+
+## Requirement and before/after comparison
+
+Record the actual baseline and PR-head refs, test command, and evidence links. Run the same new test against the PR base and the PR head; report expected failures and exceptions as observed, not as passes. Use N/A with a reason where a comparison is not applicable.
+
+| Requirement / feature | Before coding + test result | After coding + test result |
+| --- | --- | --- |
+| Describe the requirement or feature | `PASS: description https://...` or `FAIL: description https://...` or `N/A: reason` | `PASS: description https://...` or `FAIL: description https://...` or `N/A: reason` |
