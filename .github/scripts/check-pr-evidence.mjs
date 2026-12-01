@@ -15,6 +15,155 @@ const FRONTEND_SEGMENT = /(^|\/)(?:app|client|components|front[-_]end|frontend|p
 const FRONTEND_VIDEO_URL =
   /^https:\/\/(?:(?:www\.)?(?:loom\.com|youtu\.be|youtube\.com|vimeo\.com)\/|github\.com\/user-attachments\/assets\/|github\.com\/[^/]+\/[^/]+\/assets\/|private-user-images\.githubusercontent\.com\/|[\w.-]+\/[^\s?#]+\.(?:gif|mov|mp4|webm)(?:[?#].*)?$)/i;
 
+const COMPARISON_SECTION = "Requirement and before/after comparison";
+const COMPARISON_HEADERS = [
+  "Requirement / feature",
+  "Before coding + test result",
+  "After coding + test result",
+];
+
+function comparisonLines(body) {
+  const lines = body.replace(/<!--[\s\S]*?-->/g, (comment) => comment.replace(/[^\r\n]/g, "")).split(/\r?\n/);
+  let fence = null;
+  return lines.map((line) => {
+    const marker = line.match(/^ {0,3}(`{3,}|~{3,})/);
+    if (fence) {
+      if (marker && marker[1][0] === fence[0] && marker[1].length >= fence.length &&
+          new RegExp(`^ {0,3}${fence[0]}{${fence.length},}\\s*$`).test(line)) {
+        fence = null;
+      }
+      return "";
+    }
+    if (marker) {
+      fence = marker[1];
+      return "";
+    }
+    return /^(?: {4}|\t)/.test(line) ? "" : line;
+  });
+}
+
+function tableCells(line) {
+  let text = line.trim();
+  if (text.startsWith("|")) text = text.slice(1);
+  const cells = [];
+  let cell = "";
+  let backslashes = 0;
+  for (const char of text) {
+    if (char === "|" && backslashes % 2 === 0) {
+      cells.push(cell.trim());
+      cell = "";
+    } else {
+      cell += char;
+    }
+    backslashes = char === "\\" ? backslashes + 1 : 0;
+  }
+  cells.push(cell.trim());
+  if (text.endsWith("|") && backslashes === 0 && cells[cells.length - 1] === "") cells.pop();
+  return cells;
+}
+
+function meaningfulText(value) {
+  const text = value
+    .replace(/https:\/\/[^\s<>)\]]+/gi, " ")
+    .replace(/<[^>]*>/g, " ")
+    .replace(/\b(?:todo|tbd|placeholder|pending|none|nil|unknown|example|sample|insert|replace|here|link|evidence|url)\b/gi, " ")
+    .replace(/\bn\s*\/\s*a\b/gi, " ")
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim();
+  return /^(?:(?:add|enter|describe|provide|your|the|a|an)\s+)*(?:requirement|feature|description|details|result|reason|test result|not applicable)s?$/i.test(text)
+    ? ""
+    : text;
+}
+
+function isEmptyComparisonRow(cells) {
+  return cells.every((cell) => {
+    const content = cell.replace(/^\s*(?:PASS|FAIL|N\/A)\s*:/i, "");
+    return !extractHttpsUrl(content) && !meaningfulText(content);
+  });
+}
+
+function validComparisonUrl(value) {
+  const rawUrl = extractHttpsUrl(value);
+  if (!rawUrl) return false;
+  try {
+    const url = new URL(rawUrl);
+    return url.protocol === "https:" && Boolean(url.hostname);
+  } catch {
+    return false;
+  }
+}
+
+function validateComparison(body, errors) {
+  const lines = comparisonLines(body);
+  const sectionStart = lines.findIndex((line) => {
+    const heading = line.match(/^ {0,3}##\s+(.+?)\s*#*\s*$/);
+    return heading && heading[1] === COMPARISON_SECTION;
+  });
+  if (sectionStart < 0) {
+    errors.push(`Add the required "## ${COMPARISON_SECTION}" section`);
+    return;
+  }
+
+  let sectionEnd = sectionStart + 1;
+  while (sectionEnd < lines.length) {
+    if (/^ {0,3}#{1,2}(?:\s|$)/.test(lines[sectionEnd]) ||
+        (lines[sectionEnd].trim() && sectionEnd + 1 < lines.length &&
+          /^ {0,3}(?:=+|-+)\s*$/.test(lines[sectionEnd + 1]))) break;
+    sectionEnd++;
+  }
+  let foundTable = false;
+  let substantiveRows = 0;
+  for (let i = sectionStart + 1; i + 1 < sectionEnd; i++) {
+    const headers = tableCells(lines[i]);
+    const separator = tableCells(lines[i + 1]);
+    if (headers.length !== 3 || !headers.every((header, index) => header === COMPARISON_HEADERS[index]) ||
+        separator.length !== 3 || !separator.every((cell) => /^:?-+:?$/.test(cell))) continue;
+
+    foundTable = true;
+    i += 2;
+    while (i < sectionEnd && lines[i].trim() &&
+           !/^ {0,3}(?:#{1,6}(?:\s|$)|>|[-+*]\s|\d+[.)]\s)/.test(lines[i])) {
+      const cells = tableCells(lines[i]);
+      if (isEmptyComparisonRow(cells)) {
+        i++;
+        continue;
+      }
+      substantiveRows++;
+      const row = `Comparison table row at line ${i + 1}`;
+      if (cells.length !== 3) {
+        errors.push(`${row}: expected exactly three cells`);
+        i++;
+        continue;
+      }
+      if (!meaningfulText(cells[0])) {
+        errors.push(`${row}: requirement / feature must be meaningful and not a placeholder`);
+      }
+      for (let column = 1; column < 3; column++) {
+        const label = `${row}, ${COMPARISON_HEADERS[column]}`;
+        const result = cells[column].match(/^\s*(PASS|FAIL|N\/A):\s*(.*)$/);
+        if (!result) {
+          errors.push(`${label}: start with PASS:, FAIL:, or N/A:`);
+        } else if (result[1].toUpperCase() === "N/A") {
+          const reason = meaningfulText(result[2]);
+          if (reason.split(/\s+/).filter(Boolean).length < 2 || /^not applicable$/i.test(reason)) {
+            errors.push(`${label}: N/A requires a substantive explicit reason`);
+          }
+        } else {
+          if (!meaningfulText(result[2])) errors.push(`${label}: provide a meaningful result description`);
+          if (!validComparisonUrl(result[2])) errors.push(`${label}: provide a valid HTTPS evidence URL`);
+        }
+      }
+      i++;
+    }
+    i--;
+  }
+  if (!foundTable) {
+    errors.push(`${COMPARISON_SECTION}: add a Markdown table with exactly these headers: ${COMPARISON_HEADERS.join(" | ")}`);
+  } else if (!substantiveRows) {
+    errors.push(`${COMPARISON_SECTION}: add at least one substantive comparison row`);
+  }
+}
+
 export function extractField(body, label) {
   const escaped = label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const line = body
@@ -84,6 +233,7 @@ export function isFrontendPath(filePath) {
 
 export function validateEvidence({ body, changedFiles, repository, headSha, serverUrl }) {
   const errors = [];
+  validateComparison(body, errors);
   const fields = Object.fromEntries(
     Object.entries(FIELD_NAMES).map(([key, label]) => [key, extractField(body, label)]),
   );

@@ -23,3 +23,8 @@ A hands-on workshop to learn confident deployment and secret management for Azur
 | Capability | Implementation | Verification |
 | --- | --- | --- |
 | PR review guidance | `.github/skills/pr-review-canvas/SKILL.md` | Review GitHub CI status and validate linked test output, test script, implementation, feature map, and frontend video when applicable. |
+
+## PR comparison and parallel workflow
+
+- The PR evidence gate requires a requirement-level before/after comparison with actual test results and evidence links.
+- Installed skills include parallel coding and isolated baseline/head testing guidance.

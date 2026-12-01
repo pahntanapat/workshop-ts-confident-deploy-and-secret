@@ -24,8 +24,9 @@ If the user did not provide a PR link, stop and ask which diff they want reviewe
 1. Check the PR's GitHub statuses with `gh pr checks <pr> --repo <owner>/<repo>` and inspect `gh pr view <pr> --repo <owner>/<repo> --json statusCheckRollup,headRefOid`.
 2. Treat failing or pending required checks as unresolved. If no checks are reported, say so explicitly; never describe that as a passing CI result. Inspect relevant failed logs with `gh run view <run-id> --repo <owner>/<repo> --log-failed`.
 3. Review the PR's test-evidence links. Confirm the test-output link shows the reported result, the test-script permalink points to the test that ran, and the implementation permalink points to the changed code. Check that line links use the current PR head commit.
-4. Confirm `docs/feature-map.md` changed and its linked entry describes the behavior affected by the PR. For frontend changes, verify that the required captured test video is present and corresponds to the changed UI.
-5. Summarize CI state and evidence quality near the top of the review. Call out missing, stale, inaccessible, or contradictory evidence as a blocker or uncertainty; do not infer a pass from PR-body claims alone.
+4. Review the requirement and before/after comparison table for each affected behavior. Verify baseline and head refs, that the same new test ran against both, and that linked output supports the reported results. Examine expected baseline failures and exceptions explicitly; an exception is not a pass. Check N/A reasons and flag missing, stale, inaccessible, or contradictory comparison evidence.
+5. Confirm `docs/feature-map.md` changed and its linked entry describes the behavior affected by the PR. For frontend changes, verify that the required captured test video is present and corresponds to the changed UI.
+6. Summarize CI state and evidence quality near the top of the review. Call out missing, stale, inaccessible, or contradictory evidence as a blocker or uncertainty; do not infer a pass from PR-body claims alone.
 
 ## Group changes for comprehension
 
@@ -56,3 +57,7 @@ Write reviewer-facing commentary, not a changelog. Focus on why a change was mad
 ## Choose the right presentation
 
 The goal is the fastest path for a reviewer to understand this specific change. Use the Canvas components available in the active environment when useful. Otherwise, use clear Markdown headings, links, tables, and compact summaries. Match the representation to the change: refactors, bug fixes, and new features need different walkthroughs.
+
+## Parallel coding and before/after evidence
+
+For applicable coding tasks, when agent support is available, coordinate independent agents for tests, feature implementation, and documentation. Use isolated worktrees based on the PR base; never destructively checkout or stash a shared worktree. Run the same new test against the PR base before the implementation (apply only the test to the baseline), then against the integrated PR head. Record the actual commands, base and head refs, outcomes, and evidence links in the requirement/feature before-and-after comparison. Report expected failures and exceptions as observed, never as passes or fabricated evidence; explain any unavailable comparison. If agents are unavailable, say so and work safely in sequence. For non-coding contexts, apply this workflow only where relevant, without overriding this skill's core instructions.
