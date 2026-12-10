@@ -28,3 +28,7 @@ A hands-on workshop to learn confident deployment and secret management for Azur
 
 - The PR evidence gate requires a requirement-level before/after comparison with actual test results and evidence links.
 - Installed skills include parallel coding and isolated baseline/head testing guidance.
+
+## AI code review policy
+
+- One AI review per PR, in parallel with CI; GitHub Copilot or an external AI reviewer (CodeRabbit, Gemini Code Assist, Codex, Claude) satisfies it; 2nd+ reviews are skipped for minor commits and CI pushes. Source: `.github/skills/pr-review-canvas/SKILL.md`, section "AI code review policy".

@@ -61,3 +61,16 @@ The goal is the fastest path for a reviewer to understand this specific change. 
 ## Parallel coding and before/after evidence
 
 For applicable coding tasks, when agent support is available, coordinate independent agents for tests, feature implementation, and documentation. Use isolated worktrees based on the PR base; never destructively checkout or stash a shared worktree. Run the same new test against the PR base before the implementation (apply only the test to the baseline), then against the integrated PR head. Record the actual commands, base and head refs, outcomes, and evidence links in the requirement/feature before-and-after comparison. Report expected failures and exceptions as observed, never as passes or fabricated evidence; explain any unavailable comparison. If agents are unavailable, say so and work safely in sequence. For non-coding contexts, apply this workflow only where relevant, without overriding this skill's core instructions.
+
+## AI code review policy
+
+Keep AI review cost proportional to risk. These rules complement, never replace, CI, required human approvals and branch protection.
+
+- **Parallel with CI.** Request one AI review as soon as the diff is final; it may run while CI is still running. Merge still requires green CI on the exact head being merged, and a failed run blocks merge.
+- **Any AI reviewer counts.** GitHub Copilot is the default. An external AI reviewer installed on the repository may replace it: CodeRabbit (`@coderabbitai review`), Gemini Code Assist (`/gemini review`), OpenAI Codex (`@codex review`), Claude (`@claude review`), or another review-posting bot. One completed review from any of them satisfies the one-review rule; resolve its threads like any other review.
+- **Skip paid review** for prose-only changes. Agent instructions, skills, CI, dependencies and configuration are not prose-only.
+- **Skip 2nd+ reviews for minor commits and CI pushes**: empty or re-trigger commits, rebases, PR-body or evidence updates, prose, formatting, or at most 10 changed lines outside risky or operational paths. Request another review only when behavior, dependencies, CI, auth, billing, data migrations, deployment or agent instructions change materially after the last review, and record why.
+- **Identical rollouts.** When the same change goes to many repositories or branches, review one pilot PR and reuse that review only where every review-requiring file is byte-identical to the reviewed pilot.
+- **No duplicates.** Never request a review while one is pending or for a head that an AI reviewer already reviewed.
+
+When rendering a review with this skill, state which AI reviewer reviewed which head commit and whether later commits were minor under these rules.
