@@ -1,0 +1,27 @@
+Base 7cac25e11b915acb9a0322cd61ee2063693dd289 (main) before the change
+$ git grep -n "## AI code review policy" -- .github/skills/pr-review-canvas/SKILL.md
+(exit code 1)
+(no match: policy section absent)
+
+$ node --test --test-reporter=spec .github/scripts/check-pr-evidence.test.mjs
+(exit code 0)
+✔ extracts a labeled field and HTTPS link from a PR body (1.3169ms)
+✔ accepts line permalinks pinned to the current repository and PR head (1.1055ms)
+✔ rejects branch links and stale commit permalinks (0.4452ms)
+✔ detects frontend files and frontend source directories (0.4903ms)
+✔ accepts common hosted recordings for frontend test evidence (2.9804ms)
+✔ requires a comparison table in the named section (1.1703ms)
+✔ rejects empty rows, placeholders, and commented-out comparisons (2.1527ms)
+✔ accepts PASS and FAIL results, including a failing baseline (0.4147ms)
+✔ accepts N/A only with a substantive reason (0.4987ms)
+✔ requires descriptions and HTTPS evidence for each PASS or FAIL result (0.7042ms)
+✔ accepts escaped pipes in comparison cells (0.2128ms)
+✔ requires a changed feature map and a video for frontend changes (0.2805ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 224.8725
